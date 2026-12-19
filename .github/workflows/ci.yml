@@ -22,5 +22,9 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Summarize dependency security advisories
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8")); for (const [name, item] of Object.entries(report.vulnerabilities || {})) { console.log(JSON.stringify({ name, severity: item.severity, isDirect: item.isDirect, range: item.range, fixAvailable: item.fixAvailable })); }'
       - name: Check syntax and tests
         run: npm run check
