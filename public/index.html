@@ -4,69 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1c">
-  <title>Owen Service Viewer</title>
+  <title>Owen.fun Viewer</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Owen Service Viewer home">
+      <a class="brand" href="./" aria-label="Owen.fun Viewer home">
         <span class="brand-mark">O</span>
         <span>OWEN <b>VIEWER</b></span>
       </a>
-      <span class="status"><i></i> Single-site mode</span>
+      <span class="status"><i></i> Owen.fun only</span>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">Owen project viewer</p>
-      <h1>Your site.<br><span>Inside the viewer.</span></h1>
-      <p class="intro">Open the approved Owen.fun website in an embedded window. This is a simple site viewer, not a general-purpose proxy.</p>
-
-      <form class="address-form" id="address-form" novalidate>
-        <label for="destination">Approved website address</label>
-        <div class="address-row">
-          <input id="destination" name="destination" type="text" value="https://owen-fun.web.app" autocomplete="url" spellcheck="false" required>
-          <button type="submit">Load site</button>
-        </div>
-        <p class="hint">Only pages on the exact approved origin https://owen-fun.web.app can be loaded from this address field.</p>
-        <p class="transport-line" id="validation-status" role="status" aria-live="polite">Ready. Select “Load site” to open Owen.fun below.</p>
-      </form>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Your Owen.fun experience</p>
+        <h1>Welcome to <span>Owen.fun.</span></h1>
+        <p>Owen.fun is loaded directly below. This viewer has one fixed destination and no address bar.</p>
+      </div>
+      <div class="actions">
+        <button class="secondary-button" id="reload-button" type="button">Reload</button>
+        <a class="open-button" href="https://owen-fun.web.app/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      </div>
     </section>
 
-    <section class="viewer-panel" id="viewer-panel" aria-label="Embedded Owen.fun website">
+    <section class="viewer-panel" aria-label="Owen.fun website">
       <div class="viewer-toolbar">
-        <div class="viewer-address"><span class="secure-dot"></span><span id="current-address">owen-fun.web.app</span></div>
-        <div class="viewer-actions">
-          <button class="secondary-button" id="reload-button" type="button" disabled>Reload</button>
-          <button class="secondary-button" id="open-button" type="button" disabled>Open tab ↗</button>
-        </div>
+        <div class="viewer-address"><span class="secure-dot"></span> owen-fun.web.app</div>
+        <span class="fixed-label">FIXED DESTINATION</span>
       </div>
       <div class="frame-wrap">
         <iframe
           id="site-frame"
-          title="Owen.fun website"
-          src="about:blank"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"
+          title="Owen.fun"
+          src="https://owen-fun.web.app/"
           allow="clipboard-read; clipboard-write; fullscreen"
           allowfullscreen
           referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
-        <div class="frame-placeholder" id="frame-placeholder">
-          <div class="placeholder-icon">↗</div>
-          <h2>Owen.fun will appear here</h2>
-          <p>Load the approved site using the button above.</p>
-        </div>
       </div>
-      <p class="viewer-note" id="viewer-note">If the frame stays blank or displays a browser error, the destination may block iframe embedding. Use “Open tab” instead.</p>
     </section>
 
-    <section class="info-grid" aria-label="Viewer information">
-      <article class="info-card"><span class="card-icon">◎</span><h2>One approved site</h2><p>The address field accepts only the exact Owen.fun HTTPS origin. Other domains are rejected.</p></article>
-      <article class="info-card"><span class="card-icon">▣</span><h2>Embedded window</h2><p>Owen.fun is displayed in a regular browser iframe. No proxy engine or third-party transport is used.</p></article>
-      <article class="info-card"><span class="card-icon">↗</span><h2>Browser fallback</h2><p>If Owen.fun prevents embedding, open it directly in a new browser tab.</p></article>
-    </section>
-
-    <footer><span>OWEN SERVICE VIEWER</span><span>Single destination · HTTPS only · No proxy transport</span></footer>
+    <footer><span>OWEN SERVICE VIEWER</span><span>Fixed destination · Owen.fun</span></footer>
   </main>
   <script type="module" src="./app.js"></script>
 </body>
