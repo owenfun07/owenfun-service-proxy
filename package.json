@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
-    "check": "node --check src/server.mjs && node --check src/proxy-policy.mjs && node --check public/app.js && node --check public/sw.js && node --check public/register-sw.js && node --test"
+    "check": "node --check scripts/patch-libcurl.mjs && node --check src/server.mjs && node --check src/proxy-policy.mjs && node --check public/app.js && node --check public/sw.js && node --check public/register-sw.js && node --test",
+    "postinstall": "node scripts/patch-libcurl.mjs"
   },
   "dependencies": {
     "@fastify/static": "^9.0.0",
