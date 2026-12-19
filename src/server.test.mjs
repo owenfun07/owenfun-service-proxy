@@ -49,6 +49,13 @@ test("home page loads the Scramjet runtime", async () => {
   assert.match(response.body, /scramjet\.all\.js/);
 });
 
+test("Scramjet, libcurl, and BareMux runtime assets are mounted", async () => {
+  for (const url of ["/scram/scramjet.all.js", "/libcurl/index.mjs", "/baremux/index.js"]) {
+    const response = await app.inject({ method: "GET", url });
+    assert.equal(response.statusCode, 200, `${url} should be served`);
+  }
+});
+
 test("unknown paths return the custom not-found page", async () => {
   const response = await app.inject({ method: "GET", url: "/not-a-real-route" });
   assert.equal(response.statusCode, 404);
