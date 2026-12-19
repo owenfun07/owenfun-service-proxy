@@ -1,30 +1,44 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-// BareMux executes this transport module in its own worker. The libcurl.js
-// WASM must finish loading in that same worker before set_websocket() or
-// HTTPSession construction can use it.
+// BareMux loads this transport inside its own worker. Initialize libcurl's
+// WASM in that worker before the transport creates its HTTPSession.
 const entryUrl = import.meta.resolve("@mercuryworkshop/libcurl-transport");
 const entryPath = fileURLToPath(entryUrl);
 const source = await readFile(entryPath, "utf8");
-const marker = "await libcurl.load_wasm();";
+const marker = "/* owenfun-libcurl-wasm-init */";
 
 if (source.includes(marker)) {
   console.log("[patch-libcurl] WASM initialization is already patched.");
 } else {
-  const websocketSetup = /libcurl\.set_websocket\s*\(/;
+  // The published bundle minifies the local libcurl variable name, so match
+  // the call by its shape rather than assuming it is literally named libcurl.
+  const websocketSetup = /([A-Za-z_$][\\w$]*)\\.set_websocket\\s*\\(\\s*this\\.wisp\\s*\\)/g;
+  const matches = [...source.matchAll(websocketSetup)];
 
-  if (!websocketSetup.test(source)) {
+  if (matches.length !== 1) {
     throw new Error(
-      "[patch-libcurl] Could not find libcurl.set_websocket() in the installed transport. " +
-      "The package may have changed; refusing to apply an unsafe patch."
+      `[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found ${matches.length}. Refusing to patch an unexpected bundle.`
     );
   }
 
-  const patched = source.replace(
-    websocketSetup,
-    marker + "\n    libcurl.set_websocket("
-  );
+  const match = matches[0];
+  const variable = match[1];
+  const beforeCall = source.slice(0, match.index);
+  const initStart = beforeCall.lastIndexOf("async init");
+
+  if (initStart === -1 || match.index - initStart > 12000) {
+    throw new Error(
+      "[patch-libcurl] Could not verify that the WebSocket setup is inside the transport's async init()."
+    );
+  }
+
+  const replacement = `${marker} await ${variable}.load_wasm();\\n${match[0]}`;
+  const patched =
+    source.slice(0, match.index) +
+    replacement +
+    source.slice(match.index + match[0].length);
+
   await writeFile(entryPath, patched, "utf8");
   console.log("[patch-libcurl] Added awaited WASM initialization before WebSocket setup.");
 }
