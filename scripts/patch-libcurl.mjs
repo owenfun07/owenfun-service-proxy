@@ -11,16 +11,20 @@ const marker = "/* owenfun-libcurl-wasm-init */";
 if (source.includes(marker)) {
   console.log("[patch-libcurl] WASM initialization is already patched.");
 } else {
-  // The published bundle minifies the local libcurl variable name, so match
-  // the call by its shape rather than assuming it is literally named libcurl.
   const websocketSetup = /([A-Za-z_$][\w$]*)\.set_websocket\s*\(\s*this\.wisp\s*\)/g;
   const matches = [...source.matchAll(websocketSetup)];
 
   if (matches.length !== 1) {
+    const position = source.indexOf("set_websocket");
+    const excerpt = position < 0
+      ? source.slice(0, 1800)
+      : source.slice(Math.max(0, position - 500), position + 700);
     throw new Error(
       "[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found " +
       matches.length +
-      ". Refusing to patch an unexpected bundle."
+      ". entry=" + entryPath +
+      "; bundleLength=" + source.length +
+      "; excerpt=" + JSON.stringify(excerpt)
     );
   }
 
