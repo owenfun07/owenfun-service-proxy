@@ -4,53 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1c">
-  <title>Owen.fun · Service Gateway</title>
+  <title>Owen.fun · Service Proxy</title>
   <link rel="stylesheet" href="./styles.css">
+  <script src="/scram/scramjet.all.js"></script>
+  <script src="/baremux/index.js"></script>
+  <script src="./register-sw.js" defer></script>
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Owen.fun service gateway home">
+      <a class="brand" href="./" aria-label="Owen.fun service proxy home">
         <span class="brand-mark">O</span>
-        <span>OWEN <b>SERVICE GATEWAY</b></span>
+        <span>OWEN <b>SERVICE PROXY</b></span>
       </a>
-      <span class="status"><i></i> Integration preview</span>
+      <span class="status"><i></i> Restricted gateway</span>
     </header>
 
     <section class="intro">
       <div>
         <p class="eyebrow">Owen.fun internal services</p>
         <h1>Your services,<br><span>in one place.</span></h1>
-        <p>This preview keeps Owen.fun as its fixed destination while the new service framework is prepared.</p>
+        <p>Open Owen.fun through the Scramjet-powered gateway.</p>
       </div>
-      <div class="actions">
-        <button class="secondary-button" id="reload-button" type="button">Reload Owen.fun</button>
-        <a class="open-button" href="https://owen-fun.web.app/" target="_blank" rel="noopener noreferrer">Open separately ↗</a>
+      <form id="proxy-form" class="actions">
+        <button id="start-button" type="submit">Start Owen.fun Proxy</button>
+        <button id="reload-button" class="secondary-button" type="button" hidden>Reload</button>
+      </form>
+    </section>
+
+    <section class="viewer-panel" aria-label="Proxied Owen.fun">
+      <div class="viewer-toolbar">
+        <div class="viewer-address"><span class="secure-dot"></span> owen-fun.web.app</div>
+        <span class="fixed-label">APPROVED DESTINATION</span>
+      </div>
+      <div id="proxy-frame-wrap" class="frame-wrap">
+        <div class="empty-state">
+          <div class="empty-icon">O</div>
+          <h2>Ready when you are</h2>
+          <p>Start the proxy to load Owen.fun inside this window.</p>
+        </div>
       </div>
     </section>
 
-    <section class="viewer-panel" aria-label="Owen.fun website">
-      <div class="viewer-toolbar">
-        <div class="viewer-address"><span class="secure-dot"></span> owen-fun.web.app</div>
-        <span class="fixed-label">FIXED OWEN.FUN DESTINATION</span>
-      </div>
-      <div class="frame-wrap">
-        <iframe
-          id="site-frame"
-          title="Owen.fun"
-          src="https://owen-fun.web.app/"
-          allow="clipboard-read; clipboard-write; fullscreen"
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
-      </div>
+    <section class="notice">
+      <p id="proxy-status" role="status">Not connected</p>
+      <div id="proxy-error" class="error" role="alert" hidden></div>
+      <pre id="proxy-error-details" class="error-details"></pre>
+      <p class="restriction-note">This gateway is restricted to the approved Owen.fun host. Other destinations are blocked by the server.</p>
     </section>
 
     <footer>
-      <span>OWEN.FUN SERVICE GATEWAY</span>
-      <span>Scramjet migration scaffold · Transport disabled</span>
+      <span>OWEN.FUN SERVICE PROXY</span>
+      <span><a href="https://github.com/owenfun07/owenfun-service-proxy">Source &amp; license</a> · Powered by <a href="https://github.com/MercuryWorkshop/Scramjet-App">Scramjet</a></span>
     </footer>
   </main>
-  <script type="module" src="./app.js"></script>
 </body>
 </html>
