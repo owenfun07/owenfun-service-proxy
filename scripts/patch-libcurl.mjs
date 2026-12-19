@@ -1,31 +1,27 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-// Patch the published libcurl transport at install time. In v1.5.2 its
-// init() method creates HTTPSession before the libcurl WASM runtime is ready.
-// BareMux runs this module in its SharedWorker, so WASM must be loaded here.
+// Ensure libcurl.js has initialized its WASM runtime before HTTPSession exists.
+// This file runs after npm installs dependencies; BareMux uses the patched
+// transport from its own worker context.
 const entryUrl = import.meta.resolve("@mercuryworkshop/libcurl-transport");
 const entryPath = fileURLToPath(entryUrl);
 const source = await readFile(entryPath, "utf8");
+const marker = "await libcurl.load_wasm();";
 
-if (source.includes("await libcurl.load_wasm()")) {
+if (source.includes(marker)) {
   console.log("[patch-libcurl] WASM initialization is already patched.");
 } else {
-  const initSequence =
-    /(if\\s*\\(this\\.transport\\)\\s*libcurl\\.transport\\s*=\\s*this\\.transport;\\s*)(libcurl\\.set_websocket\\s*\\(\\s*this\\.wisp\\s*\\);)/;
+  const sessionCreation = /(this\\.session\\s*=\\s*new\\s+libcurl\\.HTTPSession\\s*\\()/;
 
-  if (!initSequence.test(source)) {
+  if (!sessionCreation.test(source)) {
     throw new Error(
-      "[patch-libcurl] Could not find the expected libcurl init sequence. " +
+      "[patch-libcurl] Could not find the expected HTTPSession constructor. " +
       "The installed package may have changed; refusing to apply an unsafe patch."
     );
   }
 
-  const patched = source.replace(
-    initSequence,
-    "$1await libcurl.load_wasm();\\n    $2"
-  );
-
+  const patched = source.replace(sessionCreation, marker + "\\n    $1");
   await writeFile(entryPath, patched, "utf8");
   console.log("[patch-libcurl] Added awaited libcurl WASM initialization.");
 }
