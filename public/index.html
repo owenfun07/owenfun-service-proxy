@@ -5,56 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d1c">
   <title>Owen Service Proxy</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Owen Service Proxy home">
+      <a class="brand" href="./" aria-label="Owen Service Proxy home">
         <span class="brand-mark">O</span>
         <span>OWEN <b>PROXY</b></span>
       </a>
-      <span class="status"><i></i> Foundation build</span>
+      <span class="status"><i></i> Frontend test build</span>
     </header>
-
     <section class="hero">
       <p class="eyebrow">A reusable web service</p>
       <h1>One proxy.<br><span>Multiple projects.</span></h1>
       <p class="intro">A standalone browser proxy being built for reusable, permission-based embedding across Owen projects.</p>
-
       <form class="address-form" id="address-form">
         <label for="destination">Website address</label>
         <div class="address-row">
           <input id="destination" name="destination" type="url" placeholder="https://example.com" autocomplete="url" required>
-          <button type="submit" disabled title="Proxy engine is not enabled yet">Open</button>
+          <button type="submit" disabled title="Scramjet engine is not connected yet">Open</button>
         </div>
-        <p class="hint">The browser engine is not connected yet. Website loading will be enabled after the transport and access controls are tested.</p>
+        <p class="hint">The Wisp transport endpoint is configured below. The Scramjet browser engine and safety checks still need to be integrated before browsing can be enabled.</p>
+        <p class="transport-line" id="transport-status" role="status">Loading transport configuration…</p>
       </form>
     </section>
-
     <section class="info-grid" aria-label="Service information">
-      <article class="info-card">
-        <span class="card-icon">↗</span>
-        <h2>Embeddable</h2>
-        <p>Designed to provide a shared embed endpoint for other sites and projects.</p>
-      </article>
-      <article class="info-card">
-        <span class="card-icon">⌁</span>
-        <h2>WebSocket transport</h2>
-        <p>Secure WebSocket transport will connect the browser runtime to the proxy service.</p>
-      </article>
-      <article class="info-card">
-        <span class="card-icon">◈</span>
-        <h2>Controlled access</h2>
-        <p>Private network destinations and unsafe relay behavior will be blocked.</p>
-      </article>
+      <article class="info-card"><span class="card-icon">↗</span><h2>Embeddable</h2><p>Designed to provide a shared embed endpoint for other sites and projects.</p></article>
+      <article class="info-card"><span class="card-icon">⌁</span><h2>Wisp transport</h2><p>Uses a configurable secure WebSocket endpoint instead of requiring us to run our own Wisp server.</p></article>
+      <article class="info-card"><span class="card-icon">◈</span><h2>Controlled access</h2><p>Private network destinations and unsafe relay behavior will be blocked before public use.</p></article>
     </section>
-
-    <footer>
-      <span>OWEN SERVICE PROXY</span>
-      <span>Early development · Not ready for public proxy traffic</span>
-    </footer>
+    <footer><span>OWEN SERVICE PROXY</span><span>Early development · Proxy browsing is not enabled yet</span></footer>
   </main>
-  <script src="/app.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
