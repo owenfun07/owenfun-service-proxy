@@ -4,6 +4,7 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 COPY package.json ./
+COPY scripts ./scripts
 RUN npm install --omit=dev
 
 COPY public ./public
