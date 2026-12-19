@@ -12,7 +12,7 @@ const marker = "await libcurl.load_wasm();";
 if (source.includes(marker)) {
   console.log("[patch-libcurl] WASM initialization is already patched.");
 } else {
-  const sessionCreation = /(this\\.session\\s*=\\s*new\\s+libcurl\\.HTTPSession\\s*\\()/;
+  const sessionCreation = /(this\.session\s*=\s*new\s+libcurl\.HTTPSession\s*\()/;
 
   if (!sessionCreation.test(source)) {
     throw new Error(
@@ -21,7 +21,7 @@ if (source.includes(marker)) {
     );
   }
 
-  const patched = source.replace(sessionCreation, marker + "\\n    $1");
+  const patched = source.replace(sessionCreation, marker + "\n    $1");
   await writeFile(entryPath, patched, "utf8");
   console.log("[patch-libcurl] Added awaited libcurl WASM initialization.");
 }
