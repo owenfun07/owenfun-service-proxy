@@ -1,11 +1,13 @@
+import path from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-// BareMux loads this transport inside its own worker. Initialize libcurl's
-// WASM in that worker before the transport creates its HTTPSession.
-const entryUrl = import.meta.resolve("@mercuryworkshop/libcurl-transport");
-const entryPath = fileURLToPath(entryUrl);
-const source = await readFile(entryPath, "utf8");
+// The package's Node entry is only a path helper. The browser transport
+// actually served to BareMux is dist/index.mjs, mounted at /libcurl/index.mjs.
+const helperUrl = import.meta.resolve("@mercuryworkshop/libcurl-transport");
+const helperPath = fileURLToPath(helperUrl);
+const bundlePath = path.resolve(path.dirname(helperPath), "../dist/index.mjs");
+const source = await readFile(bundlePath, "utf8");
 const marker = "/* owenfun-libcurl-wasm-init */";
 
 if (source.includes(marker)) {
@@ -22,7 +24,7 @@ if (source.includes(marker)) {
     throw new Error(
       "[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found " +
       matches.length +
-      ". entry=" + entryPath +
+      ". bundle=" + bundlePath +
       "; bundleLength=" + source.length +
       "; excerpt=" + JSON.stringify(excerpt)
     );
@@ -45,6 +47,6 @@ if (source.includes(marker)) {
     replacement +
     source.slice(match.index + match[0].length);
 
-  await writeFile(entryPath, patched, "utf8");
+  await writeFile(bundlePath, patched, "utf8");
   console.log("[patch-libcurl] Added awaited WASM initialization before WebSocket setup.");
 }
