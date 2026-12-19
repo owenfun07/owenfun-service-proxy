@@ -2,19 +2,25 @@
 
 A standalone, reusable browser-proxy frontend intended to be embedded by Owen projects.
 
-> **Status: frontend foundation.** GitHub Pages can host the static website and browser assets. The project is configured to use an existing Wisp WebSocket transport; the Scramjet engine still needs to be added before proxy browsing is enabled.
+> **Status: allowlist foundation.** The static frontend and strict destination validation are in place. The Scramjet browser engine has not yet been integrated, so the current page checks addresses but does not proxy them.
 
-## Architecture
+## Current configuration
 
-- **Static web app:** hosted on GitHub Pages.
-- **Browser engine:** Scramjet, to be added as pinned browser assets.
-- **Transport:** Wisp over a secure WebSocket connection.
-- **Wisp endpoint:** configured in `public/config.js`. The initial endpoint is `wss://wisp.mercurywork.shop/`, the endpoint used by the Scramjet demo.
-- **Optional Node server:** retained for local development and health checks; it is not required just to host the static frontend.
+- Static site target: GitHub Pages.
+- Wisp transport setting: `wss://wisp.mercurywork.shop/`.
+- Approved origin: `https://owen-fun.web.app` only.
+- Only HTTPS, default-port URLs with no embedded credentials are accepted.
+- The allowlist uses exact origins. No wildcard or suffix matching is used.
 
-Using an existing Wisp endpoint means this project does not need to operate its own WebSocket server. The external endpoint may have its own availability, capacity, acceptable-use rules, and compatibility requirements; its configuration alone does not mean the Scramjet engine is connected.
+The allowlist can be changed in `public/config.js`. Add only origins that the project is authorized to access.
 
-The first implementation will only permit ordinary web destinations over standard web ports, reject private/loopback destinations, and include origin and usage controls before public proxying is enabled. Use this service only for destinations you own or are authorized to access; it is not intended to defeat account restrictions, paywalls, or other access controls.
+## Important security limitation
+
+The current allowlist is enforced in the browser UI as a navigation gate. It is useful for preventing accidental navigation and will be integrated into the Scramjet navigation flow, but **it is not a server-enforced security boundary**. Anyone can modify client-side JavaScript or connect directly to a public Wisp server. The shared `wisp.mercurywork.shop` service does not automatically inherit this project's allowlist.
+
+Therefore, this frontend must not be advertised as abuse-proof or opened for public proxy use based on this check alone. Strong enforcement requires a transport/proxy backend that validates every destination and redirect, or a Wisp service operator that provides equivalent controls. The Scramjet integration must also account for redirects and subresource requests, not just the address bar.
+
+Use the service only with destinations you own or are authorized to test. Do not use it to bypass account restrictions, paywalls, or other access controls.
 
 ## Development
 
@@ -30,11 +36,11 @@ Open http://localhost:8080. The local server exposes `/health` for deployment he
 
 ## GitHub Pages
 
-The `Deploy GitHub Pages` workflow publishes the `public/` directory. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The page uses relative asset paths so it works from a repository subpath.
+The `Deploy GitHub Pages` workflow publishes the `public/` directory. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The page uses relative asset paths so it works from a repository subpath.
 
 ## Scramjet and third-party licensing
 
-Scramjet's published packages are licensed under **AGPL-3.0-only**. This project is being developed with that obligation in mind; if we distribute or operate the combined service, the corresponding source and notices must remain available under the applicable terms. The Wisp implementation is separately licensed under LGPL-3.0-or-later. See the upstream projects:
+Scramjet's published packages are licensed under **AGPL-3.0-only**. If we distribute or operate a combined service, the applicable source-availability and license obligations must be followed. The Wisp implementation is separately licensed under LGPL-3.0-or-later. See:
 
 - https://github.com/MercuryWorkshop/scramjet
 - https://github.com/MercuryWorkshop/wisp-js
