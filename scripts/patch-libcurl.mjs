@@ -18,7 +18,9 @@ if (source.includes(marker)) {
 
   if (matches.length !== 1) {
     throw new Error(
-      \`[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found \${matches.length}. Refusing to patch an unexpected bundle.\`
+      "[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found " +
+      matches.length +
+      ". Refusing to patch an unexpected bundle."
     );
   }
 
@@ -33,7 +35,7 @@ if (source.includes(marker)) {
     );
   }
 
-  const replacement = \`\${marker} await \${variable}.load_wasm();\\n\${match[0]}\`;
+  const replacement = marker + " await " + variable + ".load_wasm();\n" + match[0];
   const patched =
     source.slice(0, match.index) +
     replacement +
