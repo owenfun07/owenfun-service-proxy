@@ -1,11 +1,11 @@
 {
   "name": "owenfun-service-proxy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "A standalone reusable browser proxy service for Owen projects.",
+  "description": "Owen.fun service viewer and restricted proxy integration foundation.",
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
   },
   "scripts": {
     "start": "node src/server.mjs",
@@ -13,6 +13,7 @@
     "check": "node --check src/server.mjs && node --test"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "@fastify/static": "^9.0.0",
+    "fastify": "^5.7.4"
   }
 }
