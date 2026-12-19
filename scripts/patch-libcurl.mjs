@@ -13,12 +13,12 @@ if (source.includes(marker)) {
 } else {
   // The published bundle minifies the local libcurl variable name, so match
   // the call by its shape rather than assuming it is literally named libcurl.
-  const websocketSetup = /([A-Za-z_$][\\w$]*)\\.set_websocket\\s*\\(\\s*this\\.wisp\\s*\\)/g;
+  const websocketSetup = /([A-Za-z_$][\w$]*)\.set_websocket\s*\(\s*this\.wisp\s*\)/g;
   const matches = [...source.matchAll(websocketSetup)];
 
   if (matches.length !== 1) {
     throw new Error(
-      `[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found ${matches.length}. Refusing to patch an unexpected bundle.`
+      \`[patch-libcurl] Expected exactly one set_websocket(this.wisp) call, found \${matches.length}. Refusing to patch an unexpected bundle.\`
     );
   }
 
@@ -33,7 +33,7 @@ if (source.includes(marker)) {
     );
   }
 
-  const replacement = `${marker} await ${variable}.load_wasm();\\n${match[0]}`;
+  const replacement = \`\${marker} await \${variable}.load_wasm();\\n\${match[0]}\`;
   const patched =
     source.slice(0, match.index) +
     replacement +
