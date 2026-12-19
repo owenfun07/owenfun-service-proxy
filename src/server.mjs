@@ -27,6 +27,10 @@ app.get("*", (_request, response) => {
   response.sendFile(path.join(publicDir, "index.html"));
 });
 
-app.listen(port, host, () => {
-  console.log(`Owen Service Proxy listening on http://${host}:${port}`);
-});
+export { app };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  app.listen(port, host, () => {
+    console.log(`Owen Service Proxy listening on http://${host}:${port}`);
+  });
+}
