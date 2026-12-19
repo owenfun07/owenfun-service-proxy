@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Owen.fun Scramjet gateway restricted to approved Owen.fun destinations.",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.mjs",
     "dev": "node --watch src/server.mjs",
-    "check": "node --check src/server.mjs && node --check src/proxy-policy.mjs && node --test"
+    "check": "node --check src/server.mjs && node --check src/proxy-policy.mjs && node --check public/app.js && node --check public/sw.js && node --check public/register-sw.js && node --test"
   },
   "dependencies": {
     "@fastify/static": "^9.0.0",
