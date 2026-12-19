@@ -46,3 +46,11 @@ footer { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: 
   .address-row { flex-direction: column; }
   button { min-height: 45px; }
 }
+
+.transport-line { color: #b69aff; font-size: 12px; line-height: 1.6; margin: 12px 0 0; overflow-wrap: anywhere; }
+.transport-line.success { color: #75d6a2; }
+.transport-line.error { color: #ff8c9b; }
+.allowlist-panel { margin: 24px auto 0; padding: 18px 20px; max-width: 560px; text-align: left; border: 1px solid rgba(166,130,255,.24); border-radius: 14px; background: rgba(23,19,34,.55); }
+.allowlist-panel h2 { margin: 0 0 10px; font-size: 13px; }
+.allowlist-panel code { color: #c9b5ff; font-size: 13px; overflow-wrap: anywhere; }
+.allowlist-panel p { color: #92889f; font-size: 11px; line-height: 1.6; margin: 10px 0 0; }
