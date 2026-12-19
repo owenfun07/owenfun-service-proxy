@@ -1,24 +1,18 @@
 # Owen Service Proxy
 
-A standalone, reusable browser-proxy service intended to provide an embeddable page and a documented integration interface for other Owen projects.
+A standalone, reusable browser-proxy frontend intended to be embedded by Owen projects.
 
-> **Status: foundation only.** The current commit is the project shell and health-check server. Proxy traffic is not enabled yet. The browser engine, WebSocket transport, access controls, and embed API will be added and tested in separate steps.
-
-## Goals
-
-- Host the proxy independently from Owen.fun so multiple sites can reuse it.
-- Provide a browser page that can open an approved destination inside an isolated proxy frame.
-- Provide a small embed interface for other projects.
-- Use a browser-side interception engine with a WSS transport.
-- Keep the service from becoming an unrestricted public relay.
+> **Status: frontend foundation.** GitHub Pages can host the static website and browser assets. The project is configured to use an existing Wisp WebSocket transport; the Scramjet engine still needs to be added before proxy browsing is enabled.
 
 ## Architecture
 
-- **Web app:** serves the proxy UI and browser runtime assets.
-- **Browser engine:** Scramjet, loaded from pinned packages.
+- **Static web app:** hosted on GitHub Pages.
+- **Browser engine:** Scramjet, to be added as pinned browser assets.
 - **Transport:** Wisp over a secure WebSocket connection.
-- **Backend:** a long-running Node.js service. Static hosting alone is not sufficient for the WSS endpoint.
-- **Embed API:** a documented URL and, later, a strict message interface with origin checks.
+- **Wisp endpoint:** configured in `public/config.js`. The initial endpoint is `wss://wisp.mercurywork.shop/`, the endpoint used by the Scramjet demo.
+- **Optional Node server:** retained for local development and health checks; it is not required just to host the static frontend.
+
+Using an existing Wisp endpoint means this project does not need to operate its own WebSocket server. The external endpoint may have its own availability, capacity, acceptable-use rules, and compatibility requirements; its configuration alone does not mean the Scramjet engine is connected.
 
 The first implementation will only permit ordinary web destinations over standard web ports, reject private/loopback destinations, and include origin and usage controls before public proxying is enabled. Use this service only for destinations you own or are authorized to access; it is not intended to defeat account restrictions, paywalls, or other access controls.
 
@@ -32,11 +26,11 @@ npm run check
 npm start
 ```
 
-Open http://localhost:8080. The current shell exposes /health so deployment health checks can verify that the service is running.
+Open http://localhost:8080. The local server exposes `/health` for deployment health checks.
 
-## Deployment note
+## GitHub Pages
 
-The application needs a host that supports a persistent Node.js process and WebSocket upgrades. GitHub Pages and Firebase Hosting can serve static files, but they cannot run this WSS backend by themselves. Hosting will be selected before enabling the transport.
+The `Deploy GitHub Pages` workflow publishes the `public/` directory. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The page uses relative asset paths so it works from a repository subpath.
 
 ## Scramjet and third-party licensing
 
