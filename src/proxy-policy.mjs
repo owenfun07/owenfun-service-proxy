@@ -1,6 +1,9 @@
 // Server-side destination policy for the Owen.fun Scramjet gateway.
 // Keep this list exact-host only. Do not accept client-provided destinations.
-export const ALLOWED_PROXY_HOSTS = Object.freeze(["owen-fun.web.app"]);
+export const ALLOWED_PROXY_HOSTS = Object.freeze([
+  "owen-fun.web.app",
+  "inkmath.inknetworks.site"
+]);
 export const ALLOWED_PROXY_PORTS = Object.freeze([443]);
 
 export function isAllowedProxyDestination(hostname, port) {
